@@ -1,0 +1,23 @@
+{
+  "name": "tauri-dictionary-app",
+  "version": "1.0.0",
+  "description": "A dictionary tool that can be accessed via a global hotkey while watching shows.",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^1.6.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^1.6.0"
+  },
+  "keywords": [
+    "dictionary",
+    "tauri",
+    "hotkey",
+    "overlay"
+  ],
+  "author": "Yunus Ozkan 2022 Bilkent Mechanical Engineering Graduate",
+  "license": "MIT"
+}

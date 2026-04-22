@@ -1,0 +1,66 @@
+{
+  "build": {
+    "beforeBuildCommand": "",
+    "beforeDevCommand": "",
+    "devPath": "../",
+    "distDir": "../src",
+    "withGlobalTauri": true
+  },
+  "package": {
+    "productName": "DiziSozluk",
+    "version": "1.0.0"
+  },
+  "tauri": {
+    "allowlist": {
+      "all": true
+    },
+    "bundle": {
+      "active": true,
+      "icon": [
+        "icons/32x32.png",
+        "icons/128x128.png",
+        "icons/icon.ico"
+      ],
+      "identifier": "com.dizisozluk.app",
+      "publisher": "Yunus Ozkan",
+      "targets": ["nsis", "msi"],
+      "windows": {
+        "webviewInstallMode": {
+          "type": "embedBootstrapper"
+        },
+        "nsis": {
+          "installMode": "currentUser",
+          "languages": ["Turkish", "English"],
+          "displayLanguageSelector": false,
+          "compression": "lzma",
+          "installerIcon": "icons/icon.ico"
+        }
+      }
+    },
+    "security": {
+      "csp": null
+    },
+    "systemTray": {
+      "iconPath": "icons/32x32.png",
+      "iconAsTemplate": false,
+      "menuOnLeftClick": false
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "Dictionary",
+        "width": 480,
+        "height": 400,
+        "minWidth": 380,
+        "minHeight": 300,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "visible": false,
+        "alwaysOnTop": true,
+        "center": true,
+        "skipTaskbar": true
+      }
+    ]
+  }
+}

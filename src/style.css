@@ -1,0 +1,402 @@
+﻿*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+}
+
+#overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px;
+    background: rgba(18, 18, 24, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+    color: #e8e8ee;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Close button ---------- */
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: color 0.15s, background 0.15s;
+}
+.close-button:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Search box ---------- */
+.search-box {
+    margin-top: 4px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+.search-input:focus {
+    border-color: rgba(120, 160, 255, 0.7);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Loading ---------- */
+.loading {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+    padding: 6px 0;
+}
+
+/* ---------- Result card ---------- */
+.result-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-y: auto;
+    max-height: 260px;
+}
+
+.result-word {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.result-phonetic {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 10px;
+}
+
+.meaning-section {
+    margin-bottom: 10px;
+}
+.meaning-section:last-child {
+    margin-bottom: 0;
+}
+
+.part-of-speech {
+    display: inline-block;
+    font-size: 11px;
+    font-style: italic;
+    color: rgba(120, 180, 255, 0.9);
+    background: rgba(120, 180, 255, 0.12);
+    border-radius: 4px;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+}
+
+.definition {
+    font-size: 14px;
+    color: #d8d8e0;
+    line-height: 1.5;
+}
+
+.definition-translated {
+    font-size: 14px;
+    color: #7dd3fc;
+    line-height: 1.5;
+    margin: 4px 0 8px;
+    padding: 6px 10px;
+    background: rgba(125, 211, 252, 0.08);
+    border-left: 3px solid rgba(125, 211, 252, 0.4);
+    border-radius: 0 4px 4px 0;
+}
+
+.example {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+    font-style: italic;
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+.not-found {
+    font-size: 14px;
+    color: rgba(255, 180, 100, 0.85);
+    text-align: center;
+    padding: 8px 0;
+}
+
+/* ---------- Settings panel ---------- */
+.settings-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    padding-top: 6px;
+}
+.settings-panel[hidden] {
+    display: none;
+}
+
+.settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.settings-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.3px;
+}
+
+.lang-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.lang-select-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.lang-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.lang-select {
+    width: 100%;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.4)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+.lang-select:focus {
+    border-color: rgba(120, 160, 255, 0.7);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+.lang-select option {
+    background: #1a1a2e;
+    color: #e8e8ee;
+}
+
+/* ---------- Resize handles ---------- */
+.resize-handle {
+    position: absolute;
+    z-index: 50;
+}
+.resize-handle-right {
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    cursor: ew-resize;
+}
+.resize-handle-top {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    cursor: ns-resize;
+}
+
+/* ---------- Right-click context menu ---------- */
+.context-menu {
+    position: absolute;
+    z-index: 1000;
+    background: rgba(20, 20, 35, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 4px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    min-width: 130px;
+}
+.context-menu-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 14px;
+    border: none;
+    background: transparent;
+    color: #e8e8ee;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.context-menu-item:hover {
+    background: rgba(120, 160, 255, 0.18);
+}
+
+.settings-save-button {
+    align-self: flex-end;
+    padding: 9px 24px;
+    background: rgba(120, 160, 255, 0.2);
+    border: 1px solid rgba(120, 160, 255, 0.4);
+    border-radius: 8px;
+    color: rgba(180, 210, 255, 0.95);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+.settings-save-button:hover {
+    background: rgba(120, 160, 255, 0.35);
+    border-color: rgba(120, 160, 255, 0.65);
+}
+
+/* ---------- Shortcut section ---------- */
+.shortcut-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.shortcut-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.shortcut-input {
+    flex: 1;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    user-select: none;
+}
+.shortcut-input:focus {
+    border-color: rgba(120, 160, 255, 0.7);
+    background: rgba(255, 255, 255, 0.12);
+    cursor: text;
+}
+.shortcut-input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+    font-style: italic;
+}
+
+.shortcut-reset-btn {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.shortcut-reset-btn:hover {
+    background: rgba(255, 255, 255, 0.13);
+    color: #fff;
+}
+
+.shortcut-hint {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.3);
+    font-style: italic;
+}
+
+/* ---------- Autostart toggle ---------- */
+.autostart-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    margin-top: 4px;
+}
+.autostart-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    user-select: none;
+    flex: 1;
+}
+.autostart-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+.toggle-track {
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+.toggle-track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    transition: transform 0.2s, background 0.2s;
+}
+.autostart-checkbox:checked + .toggle-track {
+    background: rgba(120, 160, 255, 0.55);
+}
+.autostart-checkbox:checked + .toggle-track::after {
+    transform: translateX(16px);
+    background: #fff;
+}

@@ -1,0 +1,31 @@
+[package]
+name = "dizisozluk"
+version = "1.0.0"
+edition = "2021"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+tauri = { version = "^1.0", features = ["api-all", "global-shortcut", "system-tray"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+winapi = { version = "0.3", features = ["winuser"] }
+raw-window-handle = "0.5"
+winreg = "0.52"
+
+[build-dependencies]
+tauri-build = { version = "^1.0", features = [] }
+
+[package.metadata.tauri]
+name = "DiziSozluk"
+version = "1.0.0"
+description = "Dizi izlerken kelime arayabileceginiz masaustu sozluk uygulamasi."
+authors = ["Yunus Ozkan"]
+license = "MIT"
+
+[profile.dev]
+opt-level = 0
+
+[profile.release]
+opt-level = 3
